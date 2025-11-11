@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "mongoose": "^8.19.2",
     "mongose": "^0.0.2-security",
     "next": "15.5.5",
     "react": "19.1.0",
