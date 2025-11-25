@@ -3,7 +3,9 @@ import Topic from '@/models/topic'
 import { NextRequest, NextResponse } from 'next/server'
 
 interface ParamsPromise {
-  params: Promise<{ id: string }>
+  params: Promise<{
+    id: string
+  }>
 }
 
 export async function PUT(request: NextRequest, { params }: ParamsPromise) {
@@ -13,7 +15,7 @@ export async function PUT(request: NextRequest, { params }: ParamsPromise) {
       await request.json()
     if (!title || !description) {
       return NextResponse.json(
-        { message: 'Title and Description are both required.' },
+        { message: 'Title과 Description 모두 필요합니다.' },
         { status: 400 }
       )
     }
@@ -24,13 +26,16 @@ export async function PUT(request: NextRequest, { params }: ParamsPromise) {
       { new: true }
     )
     if (!updatedTopic) {
-      return NextResponse.json({ message: 'Topic not found.' }, { status: 404 })
+      return NextResponse.json(
+        { message: 'Topic이 없습니다.' },
+        { status: 404 }
+      )
     }
     return NextResponse.json({ message: 'Topic updated.' }, { status: 200 })
   } catch (error) {
-    console.error('error in PUT /api/topics/[id]', error)
+    console.error('Error in PUT /api/topics/[id]: ', error)
     return NextResponse.json(
-      { message: 'internal server error' },
+      { message: 'Internal server error' },
       { status: 500 }
     )
   }
@@ -42,13 +47,16 @@ export async function GET(request: NextRequest, { params }: ParamsPromise) {
     await connectMongoDB()
     const topic = await Topic.findOne({ _id: id })
     if (!topic) {
-      return NextResponse.json({ message: 'Topic not found.' }, { status: 404 })
+      return NextResponse.json(
+        { message: 'Topic이 없습니다.' },
+        { status: 404 }
+      )
     }
     return NextResponse.json({ topic }, { status: 200 })
   } catch (error) {
-    console.error('error in GET /api/topics/[id]', error)
+    console.error('Error in GET /api/topics/[id]: ', error)
     return NextResponse.json(
-      { message: 'internal server error' },
+      { message: 'Internal server error' },
       { status: 500 }
     )
   }

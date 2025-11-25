@@ -1,6 +1,7 @@
 'use client'
+
 import { useRouter } from 'next/navigation'
-import React, { useState } from 'react'
+import { useState } from 'react'
 
 interface EditTopicFormProps {
   id: string
@@ -16,6 +17,7 @@ export default function EditTopicForm({
   const [newTitle, setNewTitle] = useState(title)
   const [newDescription, setNewDescription] = useState(description)
   const router = useRouter()
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     try {
@@ -27,10 +29,10 @@ export default function EditTopicForm({
         body: JSON.stringify({ newTitle, newDescription }),
       })
       if (!res.ok) {
-        throw new Error('Failed to update topic.')
+        throw new Error('Failed to update topic')
       }
-      router.refresh()
       router.push('/')
+      router.refresh()
     } catch (error) {
       console.log(error)
     }
@@ -42,21 +44,21 @@ export default function EditTopicForm({
         type="text"
         className="border border-slate-500 p-4"
         placeholder="Topic Title"
+        value={newTitle}
         onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
           setNewTitle(e.target.value)
         }
-        value={newTitle}
       />
       <textarea
         className="border border-slate-500 p-4 h-32"
-        placeholder="Type Description"
+        placeholder="Topic Description"
+        value={newDescription}
         onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
           setNewDescription(e.target.value)
         }
-        value={newDescription}
-      ></textarea>
+      />
       <button
-        className="bg-green-800 text-white font-bold px-6 py-3 w-fit rounded-2xl"
+        className="bg-green-800 hover:bg-green-900 text-white font-bold px-6 py-3 w-fit rounded-md"
         type="submit"
       >
         Update Topic

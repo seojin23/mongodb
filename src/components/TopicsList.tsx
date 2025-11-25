@@ -1,9 +1,8 @@
 'use client'
-import React, { useEffect, useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { HiPencilAlt } from 'react-icons/hi'
 import RemoveBtn from './RemoveBtn'
-
 interface Topic {
   _id: string
   title: string
@@ -13,7 +12,7 @@ interface Topic {
 }
 
 export default function TopicsList() {
-  const [topics, setTopics] = useState<Topic[]>([]) //Topic 배열, 초기값 빈 배열
+  const [topics, setTopics] = useState<Topic[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -22,19 +21,24 @@ export default function TopicsList() {
       try {
         const res = await fetch('/api/topics')
         if (!res.ok) {
-          throw new Error('Failed to get Topics.')
+          throw new Error('Failed to fetch topics')
         }
         const data = await res.json()
         setTopics(data.topics)
       } catch (error) {
-        console.error('error loading topics: ', error)
-        setError('Failed to load topics.')
+        console.error('Error loading topics: ', error)
+        setError('Failed to load topics')
       } finally {
         setLoading(false)
       }
     }
+
     fetchTopics()
   }, [])
+
+  if (loading) return <p>Loading topics...</p>
+  if (error) return <p>Error: {error}</p>
+  if (topics.length === 0) return <p>No topics found.</p>
 
   return (
     <>
@@ -47,8 +51,8 @@ export default function TopicsList() {
             <h2 className="text-2xl font-bold">{topic.title}</h2>
             <div>{topic.description}</div>
             <div className="flex gap-4">
-              <p>Created: {topic.createdAt}</p>
-              <p>Updated: {topic.updatedAt}</p>
+              <p>Created: {topic.createdAt} </p>
+              <p>Updated: {topic.updatedAt} </p>
             </div>
           </div>
           <div className="flex gap-2">
