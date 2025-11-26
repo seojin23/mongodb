@@ -10,6 +10,6 @@ const userSchema = new Schema<IUser>({
   email: { type: String, required: true, unique: true },
 })
 
-const User = mongoose.models.User || mongoose.model('User', userSchema)
+const User = mongoose.models?.User || mongoose.model('User', userSchema)
 
 export default User
